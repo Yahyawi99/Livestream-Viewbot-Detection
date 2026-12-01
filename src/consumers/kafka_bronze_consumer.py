@@ -1,10 +1,13 @@
 
 import json
 import logging
+from datetime import datetime, timezone, timedelta
 
 from confluent_kafka import Consumer
 
 from src.config.settings import Settings
+from src.ingestion.hourly_batcher import HourlyBatcher
+from src.storage.b2_storage import B2Storage
 
 
 logger = logging.getLogger(__name__)
@@ -12,8 +15,11 @@ logger = logging.getLogger(__name__)
 
 class KafkaBronzeConsumer:
 
-    def __init__(self):
+    def __init__(self, batcher=None):
         self.topic = Settings.KAFKA_STREAMS_TOPIC
+        self.batcher = batcher or HourlyBatcher(
+            base_dir="data/buffer/twitch/streams"
+        )
 
         self.consumer = Consumer({
             "bootstrap.servers": Settings.KAFKA_BOOTSTRAP_SERVERS,
@@ -23,6 +29,8 @@ class KafkaBronzeConsumer:
         })
 
         self.consumer.subscribe([self.topic])
+
+        self.storage = B2Storage()
 
         logger.info(
             "Kafka Bronze consumer subscribed to topic: %s",
@@ -62,6 +70,7 @@ class KafkaBronzeConsumer:
 
         return record
 
+
     def consume_once(self, timeout=1.0):
         message = self.consumer.poll(timeout)
 
@@ -73,7 +82,140 @@ class KafkaBronzeConsumer:
                 f"Kafka consumer error: {message.error()}"
             )
 
-        return self.deserialize(message)
+        record = self.deserialize(message)
+
+        self.batcher.append(
+            [record],
+            record["collected_at"]
+        )
+
+        # Commit only after the local append has completed.
+        self.consumer.commit(
+            message=message,
+            asynchronous=False
+        )
+
+        logger.debug(
+            "Buffered and committed stream %s (partition=%d, offset=%d).",
+            record["raw_data"]["id"],
+            message.partition(),
+            message.offset()
+        )
+
+        return record
+
+    
+    def start(self):
+        logger.info("Starting Kafka Bronze consumer.")
+
+        try:
+            while True:
+                try:
+                    self.consume_once(timeout=1.0)
+
+                    self.archive_completed_hours()
+
+                except Exception:
+                    logger.exception(
+                        "Failed to process Kafka message. "
+                        "The offset has not been intentionally committed."
+                    )
+
+        except KeyboardInterrupt:
+            logger.info("Kafka Bronze consumer stopped by user.")
+
+        finally:
+            self.close()
+
+
+
+    def upload_pending_archives(self):
+        uploaded_objects = []
+
+        pending_archives = sorted(
+            self.batcher.base_dir.glob("*/*.jsonl.gz")
+        )
+
+        for archive in pending_archives:
+            relative_path = archive.relative_to(
+                self.batcher.base_dir
+            )
+
+            object_key = f"streams/{relative_path.as_posix()}"
+
+            try:
+                self.storage.upload_archive(
+                    archive,
+                    object_key
+                )
+
+                # Delete local archive only after successful upload.
+                archive.unlink()
+
+                uploaded_objects.append(object_key)
+
+                logger.info(
+                    "Uploaded Bronze archive to B2: %s",
+                    object_key
+                )
+
+            except Exception:
+                logger.exception(
+                    "Failed to upload %s. Local archive preserved.",
+                    archive
+                )
+
+        return uploaded_objects
+
+    
+    def is_caught_up(self):
+        partitions = self.consumer.assignment()
+
+        if not partitions:
+            return False
+
+        positions = self.consumer.position(partitions)
+
+        for position in positions:
+            if position.offset < 0:
+                return False
+
+            _, high_watermark = self.consumer.get_watermark_offsets(
+                position,
+                timeout=1.0,
+                cached=False
+            )
+
+            if position.offset < high_watermark:
+                return False
+
+        return True
+
+
+    
+    def archive_completed_hours(self):
+        if not self.is_caught_up():
+            return
+
+        # Five-minute grace period for delayed collection cycles.
+        safe_timestamp = (
+            datetime.now(timezone.utc) - timedelta(minutes=5)
+        )
+
+        compressed_files = self.batcher.compress_completed_batches(
+            safe_timestamp
+        )
+
+        for archive in compressed_files:
+            logger.info(
+                "Compressed completed Bronze batch: %s",
+                archive
+            )
+
+        self.upload_pending_archives()
+
+
+
 
     def close(self):
         self.consumer.close()

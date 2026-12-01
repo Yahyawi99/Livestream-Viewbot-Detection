@@ -3,7 +3,8 @@ import json
 import logging
 from datetime import datetime, timezone, timedelta
 
-from confluent_kafka import Consumer
+from confluent_kafka import Consumer, TopicPartition
+
 
 from src.config.settings import Settings
 from src.ingestion.hourly_batcher import HourlyBatcher
@@ -168,39 +169,73 @@ class KafkaBronzeConsumer:
         return uploaded_objects
 
     
-    def is_caught_up(self):
+
+    def has_processed_before(self, cutoff):
         partitions = self.consumer.assignment()
 
         if not partitions:
             return False
 
+        cutoff_ms = int(cutoff.timestamp() * 1000)
+
+        # Find the first Kafka offset at or after the cutoff
+        timestamp_queries = [
+            TopicPartition(
+                self.topic,
+                partition.partition,
+                cutoff_ms
+            )
+            for partition in partitions
+        ]
+
+        targets = self.consumer.offsets_for_times(
+            timestamp_queries,
+            timeout=5.0
+        )
+
         positions = self.consumer.position(partitions)
 
-        for position in positions:
-            if position.offset < 0:
-                return False
+        position_by_partition = {
+            position.partition: position.offset
+            for position in positions
+        }
 
-            _, high_watermark = self.consumer.get_watermark_offsets(
-                position,
-                timeout=1.0,
-                cached=False
+        for target in targets:
+            current_position = position_by_partition.get(
+                target.partition, -1
             )
 
-            if position.offset < high_watermark:
+            if current_position < 0:
                 return False
+
+            if target.offset >= 0:
+                # All records before the cutoff must be consumed.
+                if current_position < target.offset:
+                    return False
+
+            else:
+                # No record at or after the cutoff currently exists.
+                _, high_watermark = self.consumer.get_watermark_offsets(
+                    target,
+                    timeout=5.0,
+                    cached=False
+                )
+
+                if current_position < high_watermark:
+                    return False
 
         return True
 
 
     
-    def archive_completed_hours(self):
-        if not self.is_caught_up():
-            return
 
-        # Five-minute grace period for delayed collection cycles.
+    def archive_completed_hours(self):
         safe_timestamp = (
             datetime.now(timezone.utc) - timedelta(minutes=5)
         )
+
+        if not self.has_processed_before(safe_timestamp):
+            return
 
         compressed_files = self.batcher.compress_completed_batches(
             safe_timestamp
@@ -213,6 +248,7 @@ class KafkaBronzeConsumer:
             )
 
         self.upload_pending_archives()
+
 
 
 

@@ -1,0 +1,397 @@
+[
+     {
+          "Id": "71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5",
+          "Created": "2026-11-26T19:58:44.49169776Z",
+          "Path": "/__cacert_entrypoint.sh",
+          "Args": [
+               "/etc/kafka/docker/run"
+          ],
+          "State": {
+               "OciVersion": "1.2.1",
+               "Status": "running",
+               "Running": true,
+               "Paused": false,
+               "Restarting": false,
+               "OOMKilled": false,
+               "Dead": false,
+               "Pid": 8606,
+               "ConmonPid": 8604,
+               "ExitCode": 0,
+               "Error": "",
+               "StartedAt": "2026-12-15T16:11:11.168334273Z",
+               "FinishedAt": "2026-12-01T21:14:45.245116221Z",
+               "CgroupPath": "/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5.scope",
+               "CheckpointedAt": "0001-01-01T00:00:00Z",
+               "RestoredAt": "0001-01-01T00:00:00Z"
+          },
+          "Image": "106771d53c40556b88a51d942728f038a1edb99e69cd242faee9956516484da6",
+          "ImageDigest": "sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f",
+          "ImageName": "docker.io/apache/kafka:4.4.0",
+          "Rootfs": "",
+          "Pod": "",
+          "ResolvConfPath": "/run/user/1000/containers/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata/resolv.conf",
+          "HostnamePath": "/run/user/1000/containers/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata/hostname",
+          "HostsPath": "/run/user/1000/containers/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata/hosts",
+          "StaticDir": "/var/home/yassineyahyawi/.local/share/containers/storage/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata",
+          "OCIConfigPath": "/var/home/yassineyahyawi/.local/share/containers/storage/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata/config.json",
+          "OCIRuntime": "crun",
+          "ConmonPidFile": "/run/user/1000/containers/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata/conmon.pid",
+          "PidFile": "/run/user/1000/containers/overlay-containers/71c379004c38991ef12fd12cc4a411fe18ffb4210c6c62d5f0252672242b2dd5/userdata/pidfile",
+          "Name": "kafka",
+          "RestartCount": 0,
+          "Driver": "overlay",
+          "MountLabel": "system_u:object_r:container_file_t:s0:c88,c858",
+          "ProcessLabel": "system_u:system_r:container_t:s0:c88,c858",
+          "AppArmorProfile": "",
+          "EffectiveCaps": null,
+          "BoundingCaps": [
+               "CAP_CHOWN",
+               "CAP_DAC_OVERRIDE",
+               "CAP_FOWNER",
+               "CAP_FSETID",
+               "CAP_KILL",
+               "CAP_NET_BIND_SERVICE",
+               "CAP_SETFCAP",
+               "CAP_SETGID",
+               "CAP_SETPCAP",
+               "CAP_SETUID",
+               "CAP_SYS_CHROOT"
+          ],
+          "ExecIDs": [],
+          "GraphDriver": {
+               "Name": "overlay",
+               "Data": {
+                    "LowerDir": "/var/home/yassineyahyawi/.local/share/containers/storage/overlay/e0e0a3877aeea6e85f138603bb856e55938d167dd3ebb7cec8b4929ced0f9dde/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/2bf3c94c11d1d7abd5ec608a3dfd4c08e17716af9b5475703144f3b0330c1db8/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/54e6e024bea0fd6e324b5582dadb82f3175adcab2a1d2ec292e2fe0ff2e34bbc/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/c1c8ae51a99b9778b8f56caa6acd8fc32b99b7efb941b2f5a47b1a4623888092/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/84407e15359debb4df29e0be96675ac2c44ac1db88ff37ce102b7dfacec5bdb8/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/674e626e0222ab2e535eeca334d801e395be17611f0b1778c9fb10565ef1cf00/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/95f6db32fd6ae3a42a92d83b72e7500665a26fa881155213a572d990ab24a62a/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/d90e6f05554131a9f3d5b5776f95de40a06ae9c9742d57286e73d1f500b1153e/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/43f4c3201ecc93ae7930c127e3b74c9e53441f4e5567a24324621259b61b3118/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/c07548a6f0f89f4144821140dd2711031648e96ca0ce0689328cfe30861d2677/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/305bf342bbb1fa1184ec1c0da3515d9a9227f263a50c30764696ce30483db6e7/diff:/var/home/yassineyahyawi/.local/share/containers/storage/overlay/74d97c428c51a828f9051a7a40a53ff1fc99e54fc30323ce36760701b0b7f711/diff",
+                    "MergedDir": "/var/home/yassineyahyawi/.local/share/containers/storage/overlay/ebfaf76dc77dc8af4db4e20fc497d83d1cf78102006ae51fc6f9bc4dd7dc34ba/merged",
+                    "UpperDir": "/var/home/yassineyahyawi/.local/share/containers/storage/overlay/ebfaf76dc77dc8af4db4e20fc497d83d1cf78102006ae51fc6f9bc4dd7dc34ba/diff",
+                    "WorkDir": "/var/home/yassineyahyawi/.local/share/containers/storage/overlay/ebfaf76dc77dc8af4db4e20fc497d83d1cf78102006ae51fc6f9bc4dd7dc34ba/work"
+               }
+          },
+          "Mounts": [
+               {
+                    "Type": "volume",
+                    "Name": "43741c3a913278bf117e40ca8dc064477b5416d102d7245e0e92094d4ecfcbf5",
+                    "Source": "/var/home/yassineyahyawi/.local/share/containers/storage/volumes/43741c3a913278bf117e40ca8dc064477b5416d102d7245e0e92094d4ecfcbf5/_data",
+                    "Destination": "/var/lib/kafka/data",
+                    "Driver": "local",
+                    "Mode": "",
+                    "Options": [
+                         "nodev",
+                         "exec",
+                         "nosuid",
+                         "rbind"
+                    ],
+                    "RW": true,
+                    "Propagation": "rprivate"
+               },
+               {
+                    "Type": "volume",
+                    "Name": "1d07ffe3b0c3647ffe397c57bb210d40a859f36eb9e936c309fdd0d83bfc6af6",
+                    "Source": "/var/home/yassineyahyawi/.local/share/containers/storage/volumes/1d07ffe3b0c3647ffe397c57bb210d40a859f36eb9e936c309fdd0d83bfc6af6/_data",
+                    "Destination": "/etc/kafka/secrets",
+                    "Driver": "local",
+                    "Mode": "",
+                    "Options": [
+                         "nodev",
+                         "exec",
+                         "nosuid",
+                         "rbind"
+                    ],
+                    "RW": true,
+                    "Propagation": "rprivate"
+               },
+               {
+                    "Type": "volume",
+                    "Name": "kafka-data",
+                    "Source": "/var/home/yassineyahyawi/.local/share/containers/storage/volumes/kafka-data/_data",
+                    "Destination": "/tmp/kraft-combined-logs",
+                    "Driver": "local",
+                    "Mode": "",
+                    "Options": [
+                         "nosuid",
+                         "nodev",
+                         "rbind"
+                    ],
+                    "RW": true,
+                    "Propagation": "rprivate"
+               },
+               {
+                    "Type": "volume",
+                    "Name": "a6589fa6f0589cebc5c4096812da09607304f0bb59e31cfe746b076d082d3448",
+                    "Source": "/var/home/yassineyahyawi/.local/share/containers/storage/volumes/a6589fa6f0589cebc5c4096812da09607304f0bb59e31cfe746b076d082d3448/_data",
+                    "Destination": "/mnt/shared/config",
+                    "Driver": "local",
+                    "Mode": "",
+                    "Options": [
+                         "nodev",
+                         "exec",
+                         "nosuid",
+                         "rbind"
+                    ],
+                    "RW": true,
+                    "Propagation": "rprivate"
+               }
+          ],
+          "Dependencies": [],
+          "NetworkSettings": {
+               "EndpointID": "",
+               "Gateway": "",
+               "IPAddress": "",
+               "IPPrefixLen": 0,
+               "IPv6Gateway": "",
+               "GlobalIPv6Address": "",
+               "GlobalIPv6PrefixLen": 0,
+               "MacAddress": "",
+               "Bridge": "",
+               "SandboxID": "",
+               "HairpinMode": false,
+               "LinkLocalIPv6Address": "",
+               "LinkLocalIPv6PrefixLen": 0,
+               "Ports": {
+                    "9092/tcp": [
+                         {
+                              "HostIp": "127.0.0.1",
+                              "HostPort": "9092"
+                         }
+                    ]
+               },
+               "SandboxKey": "/run/user/1000/netns/netns-716450ba-8e76-28d3-f61f-8e5917e20352"
+          },
+          "Namespace": "",
+          "IsInfra": false,
+          "IsService": false,
+          "KubeExitCodePropagation": "invalid",
+          "lockNumber": 3,
+          "Config": {
+               "Hostname": "broker",
+               "Domainname": "",
+               "User": "appuser",
+               "AttachStdin": false,
+               "AttachStdout": false,
+               "AttachStderr": false,
+               "Tty": false,
+               "OpenStdin": false,
+               "StdinOnce": false,
+               "Env": [
+                    "KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1",
+                    "JAVA_VERSION=jdk-25.0.4.1+1",
+                    "JAVA_HOME=/opt/java/openjdk",
+                    "KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1",
+                    "KAFKA_NUM_PARTITIONS=3",
+                    "CLUSTER_ID=5L6g3nShT-eMCtK--X86sw",
+                    "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                    "container=podman",
+                    "LANGUAGE=en_US:en",
+                    "KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1",
+                    "KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0",
+                    "KAFKA_PROCESS_ROLES=broker,controller",
+                    "KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER",
+                    "LANG=en_US.UTF-8",
+                    "LC_ALL=en_US.UTF-8",
+                    "KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093",
+                    "KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093",
+                    "KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT",
+                    "KAFKA_LOG_DIRS=/tmp/kraft-combined-logs",
+                    "KAFKA_NODE_ID=1",
+                    "KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:9092",
+                    "KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT",
+                    "HOSTNAME=broker",
+                    "HOME=/home/appuser"
+               ],
+               "Cmd": [
+                    "/etc/kafka/docker/run"
+               ],
+               "Image": "docker.io/apache/kafka:4.4.0",
+               "Volumes": null,
+               "WorkingDir": "/",
+               "Entrypoint": [
+                    "/__cacert_entrypoint.sh"
+               ],
+               "OnBuild": null,
+               "Labels": {
+                    "org.label-schema.build-date": "2026-10-07",
+                    "org.label-schema.description": "Apache Kafka",
+                    "org.label-schema.name": "kafka",
+                    "org.label-schema.vcs-url": "https://github.com/apache/kafka",
+                    "org.opencontainers.image.authors": "Apache Kafka"
+               },
+               "Annotations": {
+                    "io.container.manager": "libpod",
+                    "org.opencontainers.image.stopSignal": "15",
+                    "org.systemd.property.KillSignal": "15",
+                    "org.systemd.property.TimeoutStopUSec": "uint64 10000000"
+               },
+               "StopSignal": "SIGTERM",
+               "HealthcheckOnFailureAction": "none",
+               "HealthLogDestination": "local",
+               "HealthcheckMaxLogCount": 5,
+               "HealthcheckMaxLogSize": 500,
+               "CreateCommand": [
+                    "podman",
+                    "run",
+                    "-d",
+                    "--name",
+                    "kafka",
+                    "--hostname",
+                    "broker",
+                    "--restart",
+                    "unless-stopped",
+                    "-p",
+                    "127.0.0.1:9092:9092",
+                    "-v",
+                    "kafka-data:/tmp/kraft-combined-logs",
+                    "-e",
+                    "CLUSTER_ID=5L6g3nShT-eMCtK--X86sw",
+                    "-e",
+                    "KAFKA_NODE_ID=1",
+                    "-e",
+                    "KAFKA_PROCESS_ROLES=broker,controller",
+                    "-e",
+                    "KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093",
+                    "-e",
+                    "KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:9092",
+                    "-e",
+                    "KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER",
+                    "-e",
+                    "KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093",
+                    "-e",
+                    "KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT",
+                    "-e",
+                    "KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT",
+                    "-e",
+                    "KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1",
+                    "-e",
+                    "KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1",
+                    "-e",
+                    "KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1",
+                    "-e",
+                    "KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0",
+                    "-e",
+                    "KAFKA_NUM_PARTITIONS=3",
+                    "-e",
+                    "KAFKA_LOG_DIRS=/tmp/kraft-combined-logs",
+                    "docker.io/apache/kafka:4.4.0"
+               ],
+               "Umask": "0022",
+               "Timeout": 0,
+               "StopTimeout": 10,
+               "Passwd": true,
+               "sdNotifyMode": "container",
+               "ExposedPorts": {
+                    "9092/tcp": {}
+               }
+          },
+          "HostConfig": {
+               "Binds": [
+                    "43741c3a913278bf117e40ca8dc064477b5416d102d7245e0e92094d4ecfcbf5:/var/lib/kafka/data:rprivate,rw,nodev,exec,nosuid,rbind",
+                    "1d07ffe3b0c3647ffe397c57bb210d40a859f36eb9e936c309fdd0d83bfc6af6:/etc/kafka/secrets:rprivate,rw,nodev,exec,nosuid,rbind",
+                    "kafka-data:/tmp/kraft-combined-logs:rprivate,nosuid,nodev,rbind",
+                    "a6589fa6f0589cebc5c4096812da09607304f0bb59e31cfe746b076d082d3448:/mnt/shared/config:rprivate,rw,nodev,exec,nosuid,rbind"
+               ],
+               "CgroupManager": "systemd",
+               "CgroupMode": "private",
+               "ContainerIDFile": "",
+               "LogConfig": {
+                    "Type": "journald",
+                    "Config": null,
+                    "Path": "",
+                    "Tag": "",
+                    "Size": "-1B"
+               },
+               "NetworkMode": "pasta",
+               "PortBindings": {
+                    "9092/tcp": [
+                         {
+                              "HostIp": "127.0.0.1",
+                              "HostPort": "9092"
+                         }
+                    ]
+               },
+               "RestartPolicy": {
+                    "Name": "unless-stopped",
+                    "MaximumRetryCount": 0
+               },
+               "AutoRemove": false,
+               "AutoRemoveImage": false,
+               "Annotations": {
+                    "io.container.manager": "libpod",
+                    "org.opencontainers.image.stopSignal": "15",
+                    "org.systemd.property.KillSignal": "15",
+                    "org.systemd.property.TimeoutStopUSec": "uint64 10000000"
+               },
+               "VolumeDriver": "",
+               "VolumesFrom": null,
+               "CapAdd": [],
+               "CapDrop": [],
+               "Dns": [],
+               "DnsOptions": [],
+               "DnsSearch": [],
+               "ExtraHosts": [],
+               "HostsFile": "",
+               "GroupAdd": [],
+               "IpcMode": "shareable",
+               "Cgroup": "",
+               "Cgroups": "default",
+               "Links": null,
+               "OomScoreAdj": 0,
+               "PidMode": "private",
+               "Privileged": false,
+               "PublishAllPorts": false,
+               "ReadonlyRootfs": false,
+               "SecurityOpt": [],
+               "Tmpfs": {},
+               "UTSMode": "private",
+               "UsernsMode": "",
+               "ShmSize": 65536000,
+               "Runtime": "oci",
+               "ConsoleSize": [
+                    0,
+                    0
+               ],
+               "Isolation": "",
+               "CpuShares": 0,
+               "Memory": 0,
+               "NanoCpus": 0,
+               "CgroupParent": "user.slice",
+               "BlkioWeight": 0,
+               "BlkioWeightDevice": null,
+               "BlkioDeviceReadBps": null,
+               "BlkioDeviceWriteBps": null,
+               "BlkioDeviceReadIOps": null,
+               "BlkioDeviceWriteIOps": null,
+               "CpuPeriod": 0,
+               "CpuQuota": 0,
+               "CpuRealtimePeriod": 0,
+               "CpuRealtimeRuntime": 0,
+               "CpusetCpus": "",
+               "CpusetMems": "",
+               "Devices": [],
+               "DiskQuota": 0,
+               "KernelMemory": 0,
+               "MemoryReservation": 0,
+               "MemorySwap": 0,
+               "MemorySwappiness": 0,
+               "OomKillDisable": false,
+               "PidsLimit": 2048,
+               "Ulimits": [
+                    {
+                         "Name": "RLIMIT_NOFILE",
+                         "Soft": 524288,
+                         "Hard": 524288
+                    },
+                    {
+                         "Name": "RLIMIT_NPROC",
+                         "Soft": 77928,
+                         "Hard": 77928
+                    }
+               ],
+               "CpuCount": 0,
+               "CpuPercent": 0,
+               "IOMaximumIOps": 0,
+               "IOMaximumBandwidth": 0,
+               "CgroupConf": null
+          },
+          "UseImageHosts": false,
+          "UseImageHostname": false
+     }
+]

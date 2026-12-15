@@ -45,7 +45,7 @@ class HourlyBatcher:
                 file.flush()
                 os.fsync(file.fileno())
 
-        return self.compress_completed_batches(collected_at)
+        return None
 
     def compress_completed_batches(self, current_timestamp: datetime):
         current_hour = current_timestamp.replace(

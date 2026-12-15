@@ -72,38 +72,52 @@ class KafkaBronzeConsumer:
         return record
 
 
-    def consume_once(self, timeout=1.0):
-        message = self.consumer.poll(timeout)
+    def consume_batch(self, max_messages=500, timeout=1.0):
+        messages = self.consumer.consume(
+            num_messages=max_messages,
+            timeout=timeout
+        )
 
-        if message is None:
-            return None
+        if not messages:
+            return 0
 
-        if message.error():
-            raise RuntimeError(
-                f"Kafka consumer error: {message.error()}"
+        grouped_records = {}
+
+        for message in messages:
+            if message is None:
+                continue
+
+            if message.error():
+                raise RuntimeError(
+                    f"Kafka consumer error: {message.error()}"
+                )
+
+            record = self.deserialize(message)
+
+            collected_at = self.batcher._parse_timestamp(
+                record["collected_at"]
             )
 
-        record = self.deserialize(message)
+            hour_key = collected_at.strftime("%Y-%m-%d/%H")
 
-        self.batcher.append(
-            [record],
-            record["collected_at"]
+            grouped_records.setdefault(hour_key, []).append(record)
+
+        # Write every hourly group before committing offsets.
+        for records in grouped_records.values():
+            self.batcher.append(
+                records,
+                records[0]["collected_at"]
+            )
+
+        # Commit only after all local writes have succeeded.
+        self.consumer.commit(asynchronous=False)
+
+        logger.info(
+            "Buffered and committed %d Kafka records.",
+            len(messages)
         )
 
-        # Commit only after the local append has completed.
-        self.consumer.commit(
-            message=message,
-            asynchronous=False
-        )
-
-        logger.debug(
-            "Buffered and committed stream %s (partition=%d, offset=%d).",
-            record["raw_data"]["id"],
-            message.partition(),
-            message.offset()
-        )
-
-        return record
+        return len(messages)
 
     
     def start(self):
@@ -112,14 +126,14 @@ class KafkaBronzeConsumer:
         try:
             while True:
                 try:
-                    self.consume_once(timeout=1.0)
+                    self.consume_batch(max_messages=500,
+                                       timeout=1.0)
 
                     self.archive_completed_hours()
 
                 except Exception:
                     logger.exception(
                         "Failed to process Kafka message. "
-                        "The offset has not been intentionally committed."
                     )
 
         except KeyboardInterrupt:

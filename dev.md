@@ -5,6 +5,7 @@ podman run -d \
   --restart unless-stopped \
   --memory=3g \
   --cpus=2 \
+  --env-file "$PWD/.env" \
   -v spark-checkpoints:/tmp/spark-checkpoints \
   -v "$PWD/scripts/spark:/opt/spark-apps:ro,Z" \
   --entrypoint /bin/bash \

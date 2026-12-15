@@ -1,16 +1,37 @@
+
+import os
+from urllib.parse import urlparse
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     col,
+    date_format,
     from_json,
     to_timestamp,
-    trim
+    trim,
 )
 from pyspark.sql.types import (
     StructType,
     StructField,
     StringType,
-    LongType
+    LongType,
 )
+
+
+# --------------------------------------------------
+# B2 configuration
+# --------------------------------------------------
+
+endpoint_url = os.environ["B2_SILVER_GOLD_ENDPOINT_URL"]
+region = os.environ["B2_SILVER_GOLD_REGION"]
+bucket = os.environ["B2_SILVER_GOLD_BUCKET"]
+access_key = os.environ["B2_SILVER_GOLD_ACCESS_KEY_ID"]
+secret_key = os.environ["B2_SILVER_GOLD_SECRET_ACCESS_KEY"]
+
+parsed_endpoint = urlparse(endpoint_url)
+endpoint = parsed_endpoint.netloc or parsed_endpoint.path
+
+SILVER_PATH = f"s3a://{bucket}/silver/streams"
 
 
 # --------------------------------------------------
@@ -21,6 +42,20 @@ spark = (
     SparkSession.builder
     .appName("TwitchSilverTransformation")
     .config("spark.sql.session.timeZone", "UTC")
+    .config(
+        "spark.hadoop.fs.s3a.impl",
+        "org.apache.hadoop.fs.s3a.S3AFileSystem"
+    )
+    .config("spark.hadoop.fs.s3a.endpoint", endpoint)
+    .config("spark.hadoop.fs.s3a.endpoint.region", region)
+    .config("spark.hadoop.fs.s3a.access.key", access_key)
+    .config("spark.hadoop.fs.s3a.secret.key", secret_key)
+    .config(
+        "spark.hadoop.fs.s3a.aws.credentials.provider",
+        "org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider"
+    )
+    .config("spark.hadoop.fs.s3a.path.style.access", "true")
+    .config("spark.hadoop.fs.s3a.connection.ssl.enabled", "true")
     .getOrCreate()
 )
 
@@ -90,7 +125,7 @@ def transform_batch(batch_df):
 
 
 # --------------------------------------------------
-# Process each Kafka micro-batch
+# Write each micro-batch to Silver
 # --------------------------------------------------
 
 def process_batch(batch_df, batch_id):
@@ -99,6 +134,25 @@ def process_batch(batch_df, batch_id):
 
     print(f"\nSilver micro-batch: {batch_id}")
 
+    if silver_df.isEmpty():
+        print("No valid records in this batch.")
+        return
+
+    # Derived storage partition; not an additional business column.
+    output_df = silver_df.withColumn(
+        "collection_date",
+        date_format(col("collected_at"), "yyyy-MM-dd")
+    )
+
+    (
+        output_df.write
+        .format("parquet")
+        .mode("append")
+        .partitionBy("collection_date")
+        .save(SILVER_PATH)
+    )
+
+    print(f"Successfully written Silver batch {batch_id} to B2.")
     silver_df.orderBy(
         "collected_at", "stream_id"
     ).show(20, truncate=False)
@@ -127,7 +181,7 @@ query = (
     .foreachBatch(process_batch)
     .option(
         "checkpointLocation",
-        "/tmp/spark-checkpoints/twitch-silver-test"
+        "/tmp/spark-checkpoints/twitch-silver"
     )
     .trigger(processingTime="10 seconds")
     .start()
